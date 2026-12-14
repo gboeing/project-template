@@ -14,12 +14,12 @@
 - Use `uv` for local Python and virtual environment.
 - Use `uv add` to add every (non-standard library) package imported anywhere in the code to `pyproject.toml` dependencies.
 - Run pre-commit hooks after any changes with `uv run prek run -a`.
-- Run test suite with `uv run python -m pytest`.
+- Run test suite (only if one exists) with `uv run python -m pytest`.
 
 ## Version Control Guidelines
 
 - Do not create or edit files unless the user explicitly tells you to do so.
-- Work in git branches instead of `main`.
+- Ask user which branch to work in, if currently on `main` and any files will be changed.
 - Stage new files you create to ensure pre-commit hooks see them.
 - Do not commit: allow the user to commit manually when they're ready.
 
@@ -27,10 +27,10 @@
 
 - Follow all code formatting and linting rules defined in the project config.
 - Write human-maintainable and interpretable code.
-- Do not over-engineer code: prefer simplicity and legibility.
-- Use thorough code comments to explain "what" code does and "why" it does it that way.
+- Do not over-engineer: prefer simplicity and legibility.
+- Avoid abstractions, fixtures, monkeypatches, dataclasses, and other complexity.
+- Use thorough code comments to explain "what" code does and "why" it does it that way: comments start lowercase, avoid excess punctuation, and have line lengths <80 characters.
 - Use type annotations and complete numpy-style docstrings in all public and private functions.
-- All code requires thorough unit tests.
 
 ## Paper Guidelines
 
